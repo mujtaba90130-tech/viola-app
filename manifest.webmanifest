@@ -1,0 +1,11 @@
+{
+  "name": "VIOLA - إدارة طلبات الورد",
+  "short_name": "VIOLA",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4f8",
+  "theme_color": "#39234d",
+  "description": "إدارة طلبات محل الورد"
+}

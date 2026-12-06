@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#39234d">
+  <meta name="description" content="VIOLA - إدارة طلبات محل الورد">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>VIOLA | إدارة الطلبات</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div><div class="brand">VIOLA <span>✿</span></div><div class="subbrand">إدارة طلبات محل الورد</div></div>
+      <button id="logoutBtn" class="ghost hidden">تسجيل الخروج</button>
+    </header>
+    <main>
+      <section id="configNotice" class="notice hidden"></section>
+      <section id="loginView" class="panel login-panel">
+        <div class="flower">✿</div>
+        <h1>مرحباً بك في VIOLA</h1>
+        <p class="muted">سجّل الدخول بحساب المحل</p>
+        <form id="loginForm">
+          <label>اسم المستخدم<input id="loginUsername" autocomplete="username" required placeholder="اسم المستخدم"></label>
+          <label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="كلمة المرور"></label>
+          <button class="primary" type="submit">دخول</button>
+          <p id="loginError" class="error"></p>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="hidden">
+        <div class="welcome-row">
+          <div><h1 id="hello">لوحة التحكم</h1><p class="muted" id="roleLabel"></p></div>
+          <button id="refreshBtn" class="outline">تحديث</button>
+        </div>
+        <div class="stats">
+          <article class="stat"><b id="totalCount">0</b><span>كل الطلبات</span></article>
+          <article class="stat"><b id="pendingCount">0</b><span>بانتظار التجهيز</span></article>
+          <article class="stat"><b id="readyCount">0</b><span>تم التجهيز</span></article>
+          <article class="stat"><b id="balanceTotal">0</b><span>المتبقي (د.ع)</span></article>
+        </div>
+
+        <section id="addOrderPanel" class="panel">
+          <div class="section-title"><h2>إضافة طلب جديد</h2><span class="pill">طلب جديد</span></div>
+          <form id="orderForm" class="form-grid">
+            <label>اسم الزبون *<input id="customer" required placeholder="اسم الزبون"></label>
+            <label>رقم الهاتف<input id="phone" inputmode="tel" placeholder="07xxxxxxxxx"></label>
+            <label>تاريخ التسليم<input id="deliveryDate" type="date"></label>
+            <label>وقت التسليم<input id="deliveryTime" type="time"></label>
+            <label class="wide">تفاصيل الطلب *<textarea id="details" required rows="3" placeholder="نوع الورد، اللون، العدد، التغليف..."></textarea></label>
+            <label>السعر الكلي (د.ع)<input id="price" type="number" min="0" step="500" value="0"></label>
+            <label>المبلغ المدفوع (د.ع)<input id="paid" type="number" min="0" step="500" value="0"></label>
+            <label class="wide">صورة التصميم<input id="photo" type="file" accept="image/*"></label>
+            <label class="wide">ملاحظات<textarea id="notes" rows="2" placeholder="ملاحظات إضافية"></textarea></label>
+            <div class="wide balance-preview">المتبقي: <strong id="remainingPreview">0 د.ع</strong></div>
+            <button class="primary wide" type="submit">حفظ الطلب</button>
+            <p id="orderError" class="error wide"></p>
+          </form>
+        </section>
+
+        <section id="usersPanel" class="panel hidden">
+          <div class="section-title"><h2>إدارة المستخدمين</h2><span class="pill">للمدير فقط</span></div>
+          <form id="userForm" class="form-grid">
+            <label>اسم المستخدم<input id="newUsername" required minlength="3" placeholder="مثلاً staff01"></label>
+            <label>كلمة المرور<input id="newPassword" type="password" required minlength="8" placeholder="8 أحرف على الأقل"></label>
+            <label class="wide">نوع الحساب
+              <select id="newRole"><option value="order_taker">مثبت طلبات</option><option value="maker">مجهز</option></select>
+            </label>
+            <button class="primary wide" type="submit">إنشاء حساب</button>
+            <p id="userError" class="error wide"></p>
+          </form>
+          <div id="usersList" class="user-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title"><h2>سجل الطلبات</h2><button id="exportBtn" class="outline">تصدير CSV</button></div>
+          <div class="filters">
+            <input id="searchOrders" placeholder="ابحث باسم الزبون أو الهاتف">
+            <select id="statusFilter">
+              <option value="">كل الحالات</option><option>جديد</option><option>قيد التجهيز</option><option>تم التجهيز</option><option>تم التسليم</option>
+            </select>
+          </div>
+          <div id="ordersList" class="orders-list"><p class="muted">سجّل الدخول لعرض الطلبات.</p></div>
+        </section>
+      </section>
+    </main>
+    <footer>VIOLA · كل طلب بمكانه</footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
